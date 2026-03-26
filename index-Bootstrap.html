@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajadores Empresa - Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    
+    <div id="app-bootstrap" class="container mt-5">
+
+        <h2 style="text-align: center; font-family: Arial, sans-serif; font-weight: bolder;">TRABAJADORES EMPRESA (Bootstrap)</h2>
+
+        <hr>
+
+        <div class="alert alert-info">
+            El Trabajador <span id="body_lblNombre" class="fw-bold">0</span> 
+                tiene un Salario de: <span id="body_lblSalario" class="fw-bold">0</span>$.
+        </div>
+
+        <div class="alert alert-info">
+            Monto Total de Nomina Pagada: <span id="body_lblMontoNomina" class="fw-bold">0</span>$
+        </div>
+
+        <div class="alert alert-info">
+            Porcentaje de Hombres en la Empresa: <span id="body_lblPorcentajeHombres" class="fw-bold">0</span>%
+        </div>
+
+        <hr>
+
+        <button style="display: block; margin: 0 auto;" type="button" class="btn btn-primary" id="body_btNewWorker">
+            <strong>Nuevo Trabajador</strong>
+        </button>
+
+        <div class="modal fade" id="worker" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+    
+                    <div class="modal-header">
+                        <h5 class="modal-title">Procesar Trabajador</h5>
+                    </div>
+
+                    <div class="modal-body">
+                        <label class="form-label">Nombre Del Trabajador:</label>
+                        <input type="text" class="form-control" id="worker_inNombre" placeholder="Pepito">
+                    </div>
+    
+                    <div class="modal-body">
+                        <label class="form-label">Horas Regulares:</label>
+                        <input type="number" class="form-control" id="worker_inHorasR" placeholder="Ej: 24">
+                    </div>
+
+                    <div class="modal-body">
+                        <label class="form-label">Horas Extras:</label>
+                        <input type="number" class="form-control" id="worker_inHorasE" placeholder="Ej: 12">
+                    </div>
+
+                    <div class="modal-body">
+                        <label class="form-label">Género (M/F):</label>
+                        <input type="text" class="form-control" id="worker_inGenero" placeholder="M o F">
+                    </div>
+    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="worker_btCancelar">Cancelar</button>
+                        <button type="button" class="btn btn-success" id="worker_btAceptar">Aceptar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script type="module">
+            import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+            import Cl_cTrabajador from "./dist/controllers/Cl_cTrabajador.js";
+            import Cl_vEmpresaBootstrap from "./dist/views/Cl_vEmpresaBootstrap.js";
+            import Cl_vTrabajadorBootstrap from "./dist/views/Cl_vTrabajadorBootstrap.js";
+
+            const vistaEmpresa = new Cl_vEmpresaBootstrap();
+            const vistaTrabajador = new Cl_vTrabajadorBootstrap();
+
+            const controladorTrabajador = new Cl_cTrabajador(vistaTrabajador);
+            new Cl_cEmpresa(vistaEmpresa, controladorTrabajador);
+        </script>
+</body>
+</html>
